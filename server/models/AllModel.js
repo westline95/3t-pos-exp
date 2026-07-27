@@ -812,7 +812,7 @@ const EmployeesModel = sequelize.define("employees", {
     },
     hired_date: {
         type: Sequelize.DATE,
-        allowNull: true
+        allowNull: false
     },
     gender: {
         type: Sequelize.STRING,
@@ -833,6 +833,105 @@ const EmployeesModel = sequelize.define("employees", {
 }, 
 {
     tableName: 'employees'
+}
+)
+
+const LeavesModel = sequelize.define("employee_leaves", {
+    emp_leave_id: {
+        type: Sequelize.BIGINT,
+        primaryKey: true,
+        autoIncrement: true,
+        allowNull: false
+    },
+    employee_id: {
+        type: Sequelize.BIGINT,
+        allowNull: false
+    },
+    leave_type_id: {
+        type: Sequelize.BIGINT,
+        allowNull: false
+    },
+    start_date: {
+        type: Sequelize.DATE,
+        allowNull: false
+    },
+    end_date: {
+        type: Sequelize.DATE,
+        allowNull: true
+    },
+    status: {
+        type: Sequelize.STRING,
+        allowNull: true
+    }, 
+    approved_by: {
+        type: Sequelize.STRING,
+        allowNull: false
+    },
+}, 
+{
+    tableName: 'employee_leaves'
+}
+)
+
+const LeaveTypesModel = sequelize.define("leave_types", {
+    leave_type_id: {
+        type: Sequelize.BIGINT,
+        primaryKey: true,
+        autoIncrement: true,
+        allowNull: false
+    },
+    leave_type_name: {
+        type: Sequelize.STRING,
+        allowNull: false
+    },
+    day_of_tolerance: {
+        type: Sequelize.NUMBER,
+        allowNull: true
+    },
+    status: {
+        type: Sequelize.STRING,
+        allowNull: true
+    },
+}, {
+    tableName: "leave_types"
+}
+)
+
+
+const EmployeeWorkPeriodModel = sequelize.define("employee_work_periods", {
+    emp_work_period_id: {
+        type: Sequelize.BIGINT,
+        primaryKey: true,
+        autoIncrement: true,
+        allowNull: false
+    },
+    employee_id: {
+        type: Sequelize.BIGINT,
+        allowNull: false
+    },
+    period_type: {
+        type: Sequelize.STRING,
+        allowNull: false
+    },
+    detail: {
+        type: Sequelize.STRING,
+        allowNull: false
+    },
+    start_date: {
+        type: Sequelize.DATE,
+        allowNull: false
+    },
+    end_date: {
+        type: Sequelize.DATE,
+        allowNull: true
+    },
+    reason: {
+        type: Sequelize.STRING,
+        allowNull: true
+    },
+}, 
+{
+    tableName: 'employee_work_periods'
 }
 )
 
@@ -872,7 +971,7 @@ const SalaryAdjustmentsModel = sequelize.define("salary_adjustments", {
         type: Sequelize.INTEGER,
         allowNull: false
     },
-    old_salary: {
+    prev_salary: {
         type: Sequelize.DECIMAL,
         allowNull: false
     },
@@ -892,13 +991,21 @@ const SalaryAdjustmentsModel = sequelize.define("salary_adjustments", {
         type: Sequelize.TEXT,
         allowNull: true
     },
-    old_status_uang_rokok: {
+    prev_status_uang_rokok: {
        type: Sequelize.BOOLEAN,
        allowNull: false
     },
     new_status_uang_rokok: {
        type: Sequelize.BOOLEAN,
        allowNull: false
+    },
+    end_date: {
+        type: Sequelize.DATE,
+        allowNull: true
+    },
+    change_type: {
+        type: Sequelize.STRING,
+        allowNull: true
     },
 }, { tableName: 'salary_adjustments'});
 
@@ -1613,6 +1720,39 @@ SalaryAdjustmentsModel.belongsTo(EmployeesModel, {
     targetKey: 'employee_id',
 });
 
+// one to many (employee - leaves)
+EmployeesModel.hasMany(LeavesModel, {
+    sourceKey: 'employee_id',
+    foreignKey: 'employee_id',
+});
+
+LeavesModel.belongsTo(EmployeesModel, {
+    foreignKey: 'employee_id',
+    targetKey: 'employee_id',
+});
+
+// one to many (leaves - leave types)
+LeaveTypesModel.hasMany(LeavesModel, {
+    sourceKey: 'leave_type_id',
+    foreignKey: 'leave_type_id',
+});
+
+LeavesModel.belongsTo(LeaveTypesModel, {
+    foreignKey: 'leave_type_id',
+    targetKey: 'leave_type_id',
+});
+
+// one to many (employee - salarySetting)
+EmployeesModel.hasMany(EmployeeWorkPeriodModel, {
+    sourceKey: 'employee_id',
+    foreignKey: 'employee_id',
+});
+
+EmployeeWorkPeriodModel.belongsTo(EmployeesModel, {
+    foreignKey: 'employee_id',
+    targetKey: 'employee_id',
+});
+
 // one to many (department - departmentHistory)
 DepartmentModel.hasMany(DepartmentHistoryModel, {
     sourceKey: 'department_id',
@@ -1879,6 +2019,9 @@ export default {
     ROModel,
     OrdersCreditModel,
     EmployeesModel,
+    LeavesModel,
+    LeaveTypesModel,
+    EmployeeWorkPeriodModel,
     SalarySettingModel,
     SalaryAdjustmentsModel,
     DepartmentModel,

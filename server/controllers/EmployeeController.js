@@ -75,6 +75,37 @@ const getAllEmployees = async(req, res) => {
        const employees = await AllModel.EmployeesModel.findAll({
             include: [
                 {
+                    model: AllModel.UsersModel,
+                }, 
+                {
+                    model: AllModel.DepartmentHistoryModel,
+                    where: {
+                        now_active: true
+                    },
+                    required: false,
+                    include: [{
+                        model: AllModel.DepartmentModel,
+                        required: false
+                    }]
+                },
+            ]
+       });
+       res.status(201).json(employees);
+    }
+    catch(error) {
+        res.status(500).json({err: error.message});
+    }
+};
+
+const getEmployee = async(req, res) => {
+    const { employee_id } = req.query;
+    try{
+        const employees = await AllModel.EmployeesModel.findOne({
+            where: {
+                employee_id: employee_id
+            },
+            include: [
+                {
                     model: AllModel.SalarySettingModel,
                     required: false
                 }, 
@@ -99,7 +130,7 @@ const getAllEmployees = async(req, res) => {
                     }]
                 },
             ]
-       });
+        });
        res.status(201).json(employees);
     }
     catch(error) {
@@ -138,41 +169,6 @@ const getAllEmployeesByActive = async(req, res) => {
                 },
             ]
        });
-       res.status(201).json(employees);
-    }
-    catch(error) {
-        res.status(500).json({err: error.message});
-    }
-};
-
-const getEmployee = async(req, res) => {
-    const { employee_id } = req.params;
-    try{
-        const employees = await AllModel.EmployeesModel.findAll({
-            where: {
-                employee_id: employee_id
-            },
-            include: [
-                {
-                    model: AllModel.SalarySettingModel,
-                    required: false
-                }, 
-                {
-                    model: AllModel.UsersModel,
-                }, 
-                {
-                    model: AllModel.DepartmentHistoryModel,
-                    where: {
-                        now_active: true
-                    },
-                    required: false,
-                    include: [{
-                        model: AllModel.DepartmentModel,
-                        required: false
-                    }]
-                },
-            ]
-        });
        res.status(201).json(employees);
     }
     catch(error) {

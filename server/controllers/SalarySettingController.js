@@ -3,7 +3,7 @@ import AllModel from "../models/AllModel.js";
 
 const insertSalarySett = async(req, res) => {
     const t = await sequelize.transaction();
-    const { salary } = req.body;
+    const { salary, salaryAdj } = req.body;
 
     try{
         // employee salary
@@ -19,9 +19,14 @@ const insertSalarySett = async(req, res) => {
             returning: true,
             transaction: t
         });
+        // insert to salary adjustment too for historycal like data
+        const newSalaryAdj = await AllModel.SalaryAdjustmentsModel.create(salaryAdj, {
+            returning: true,
+            transaction: t
+        });
 
         await t.commit();
-        res.status(201).json(newSalarySett);
+        res.status(201).json({salary: newSalarySett, salaryAdj: newSalaryAdj});
     }
     catch(error) {
         await t.rollback();

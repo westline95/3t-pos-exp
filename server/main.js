@@ -31,6 +31,8 @@ import RORoute from "./routes/ReturnOrderRoute.js";
 import ROItemRoute from "./routes/ReturnOrderItemRoute.js";
 import OrdersCreditRoute from "./routes/OrdersCreditRoute.js";
 import EmployeeRoute from "./routes/EmployeeRoute.js";
+import LeavesRoute from "./routes/LeavesAttendanceRoute.js";
+import EmployeeWPRoute from "./routes/EmployeeWPRoute.js";
 import DepartmentsRoute from "./routes/DepartmentsRoute.js";
 import SalarySettingRoute from "./routes/SalarySettingRoute.js";
 import SalaryAdjRoute from "./routes/SalaryAdjustmentsRoute.js";
@@ -152,6 +154,10 @@ app.use(SalesRoute);
 app.use(OrdersCreditRoute)
 // employee CRUD
 app.use(EmployeeRoute);
+// leaves CRUD
+app.use(LeavesRoute);
+// employee working period CRUD
+app.use(EmployeeWPRoute);
 // return departments CRUD
 app.use(DepartmentsRoute);
 // return salary setting CRUD
