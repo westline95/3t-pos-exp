@@ -962,6 +962,8 @@ const salesByOneCustPayType = async (req, res) => {
                 {
                     model: AllModel.OrdersModel,
                     as: 'orders',
+                    separate: true,
+                    order:  [['order_date', 'ASC']],
                     where: { 
                         payment_type: req.query.paytype,
                         order_status: {
@@ -1410,7 +1412,7 @@ const salesWOrderItems = async (req, res) => {
     try{
          const countSales = await AllModel.OrdersModel.findAll({
             where: {order_id: req.query.id},
-            order: [["createdAt", "ASC"]],
+            order: [["order_date", "ASC"]],
             include: [
                 {
                     model: AllModel.OrderItemsModel,
