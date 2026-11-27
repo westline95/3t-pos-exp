@@ -200,6 +200,10 @@ const ProductsCatalogModel = sequelize.define("products",
             type: Sequelize.DECIMAL,
             allowNull:true
         },
+        value_per_pcs: {
+            type: Sequelize.DECIMAL,
+            allowNull:true
+        },
         img: {
             type: Sequelize.STRING,
             allowNull:true
