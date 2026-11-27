@@ -5,6 +5,9 @@ const LeavesRoute = express.Router();
 
 LeavesRoute.get("/leaves/all", LeavesController.getAllLeaves);
 LeavesRoute.get("/leaves/lazy-all", LeavesController.getAllLeavesLazy);
+LeavesRoute.post("/leaves/new", LeavesController.insertLeave);
+LeavesRoute.put("/leaves/update", LeavesController.updateLeaveMajor);
+LeavesRoute.delete("/leaves/remove", LeavesController.deleteLeave);
 LeavesRoute.get("/leaves-by/id", LeavesController.getLeavesbyEmployeeID);
 LeavesRoute.get("/leave-types/all", LeavesController.getAllLeaveTypes);
 LeavesRoute.get("/leave-type/id", LeavesController.getLeaveTypeByID);

@@ -322,6 +322,10 @@ const OrderItemsModel = sequelize.define("order_items", {
         type:  Sequelize.DECIMAL,
         allowNull: true,
     },
+    note: {
+        type:  Sequelize.STRING,
+        allowNull: true,
+    },
 
 }, { 
     tableName: 'order_items'
@@ -885,7 +889,7 @@ const LeaveTypesModel = sequelize.define("leave_types", {
         allowNull: false
     },
     day_of_tolerance: {
-        type: Sequelize.NUMBER,
+        type: Sequelize.BIGINT,
         allowNull: true
     },
     status: {

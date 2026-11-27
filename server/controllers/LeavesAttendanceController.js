@@ -116,6 +116,85 @@ const getAllLeavesLazy = async (req, res) => {
     }
 }
 
+const insertLeave = async(req, res) => {
+    const t = await sequelize.transaction();
+    const leaveData = req.body;
+
+    try{
+        const checkLeave = await AllModel.LeavesModel.findOne({
+            where: {
+                employee_id: leaveData.employee_id,
+                status: "in-leave"
+            }
+        });
+
+        if(checkLeave) return res.status(403).json({err: "Masih ada cuti yang berjalan untuk karyawan ini!"});
+
+        const newLeave = await AllModel.LeavesModel.create(leaveData,{
+            returning:true,
+            transaction: t
+        });
+
+        await t.commit();
+        res.status(201).json(newLeave);
+    } catch(error) {
+        await t.rollback();
+        res.status(500).json({err: error.message});
+    }
+};
+
+const updateLeaveMajor = async(req, res) => {
+    const t = await sequelize.transaction();
+    const leaveData = req.body;
+    const id  = req.query.id;
+
+    try{
+        const checkLeave = await AllModel.LeavesModel.findByPk(id);
+
+        if(!checkLeave) {
+            return res.status(404).json({err: "Tidak ditemukan!"});
+        }
+
+        const updateLeave = await AllModel.LeavesModel.update(leaveData,{
+            where:{
+                emp_leave_id: id
+            },
+            returning:true,
+            transaction: t
+        });
+
+        await t.commit();
+        res.status(201).json({msg: "success" , data: updateLeave});
+    } catch(error) {
+        await t.rollback();
+        res.status(500).json({err: error.message});
+    }
+};
+
+const deleteLeave = async(req, res) => {
+    const t = await sequelize.transaction();
+    const leaveData = req.body;
+
+    try{
+        const checkLeave = await AllModel.LeavesModel.findByPk(emp_leave_id);
+
+        if(!checkLeave) return res.status(404).json({err: "Tidak ditemukan!"});
+
+        const delLeave = await AllModel.LeavesModel.destroy({
+            where:{
+                emp_leave_id: emp_leave_id
+            },
+            transaction: t
+        });
+
+        await t.commit();
+        res.status(201).json({msg: "success"});
+    } catch(error) {
+        await t.rollback();
+        res.status(500).json({err: error.message});
+    }
+}
+
 const getLeavesbyEmployeeID = async(req, res) => {
     const { employee_id } = req.params;
     try{
@@ -482,6 +561,9 @@ const deleteEmployee = async(req, res) => {
 export default {
     getAllLeaves,
     getAllLeavesLazy,
+    insertLeave,
+    updateLeaveMajor,
+    deleteLeave,
     getLeavesbyEmployeeID,
     getAllLeaveTypes,
     getLeaveTypeByID,
