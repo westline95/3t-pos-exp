@@ -12,6 +12,7 @@ const allowedOrigins = [
     'http://192.168.100.20:5173', //bagan batu home
     'http://192.168.100.20:5174', //bagan batu home
     'http://10.76.91.198:5173', //my network in samosir
+    'http://10.170.224.83:5173' //my network xl
 ];
 
 export default allowedOrigins;
