@@ -3,7 +3,8 @@ import CustomerController from "../controllers/CustomerController.js";
 
 const CustomersRoute = express.Router();
 
-CustomersRoute.get("/customers", CustomerController.getCustomers);
+// CustomersRoute.get("/customers", CustomerController.getCustomers);
+CustomersRoute.get("/customers-ro", CustomerController.getCustomersForRO);
 CustomersRoute.get("/pure-customers", CustomerController.getPureCustomers);
 CustomersRoute.get("/customers/member", CustomerController.getCustomerByID);
 CustomersRoute.get("/customers/group", CustomerController.countCustByName);

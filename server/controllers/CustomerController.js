@@ -1,33 +1,32 @@
 import AllModel from "../models/AllModel.js";
 import { Op, Sequelize, where } from "sequelize";
 
-const getCustomers = async (req, res) => {
+// for return order, can't have invoice
+const getCustomersForRO = async (req, res) => {
     try{
         const allCust = await AllModel.CustomersModel.findAll({
             include: [
-                {
-                    model: AllModel.InvoicesModel,
-                    as: 'invoices',
-                    include: [
-                        {
-                            model: AllModel.CustomersModel,
-                            as: 'customer'
-                        }
-                    ]
-                },
-                {
-                    model: AllModel.PaymentsModel,
-                    as: 'payments'
-                },
+                // {
+                    // require: true
+                    // include: [
+                    //     {
+                    //         model: AllModel.CustomersModel,
+                    //         as: 'customer'
+                    //     }
+                    // ]
+                // },
                 {
                     model: AllModel.OrdersModel,
                     as: 'orders',
+                    where: {
+                        invoice_id: null
+                    },
                     include: [
                         {
                             model: AllModel.OrderItemsModel,
                             as: 'order_items'
                         }
-                    ]
+                    ],
                 },
             ]
         });
@@ -626,7 +625,8 @@ const getDetailedCust = async(req, res) => {
 }
 
 export default {
-    getCustomers, 
+    // getCustomers, 
+    getCustomersForRO,
     getPureCustomers, 
     getCustomerByID,
     insertCustomers, 
